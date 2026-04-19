@@ -34,8 +34,6 @@ export function ExtraExperience() {
     offset: ["start end", "end start"],
   })
 
-  // Much gentler parallax values
-  const mapY = useTransform(scrollYProgress, [0, 1], [40, -40])
   const headerY = useTransform(scrollYProgress, [0, 0.3], [60, 0])
   const headerOpacity = useTransform(scrollYProgress, [0, 0.3], [0, 1])
 
@@ -62,58 +60,23 @@ export function ExtraExperience() {
 
       {/* Map Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
-        {/* Map Visual */}
-        <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden">
-          <motion.div
-            style={{ y: mapY }}
-            className="absolute inset-0"
-          >
-            <img
-              src="https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?q=80&w=2031"
-              alt="Atlanta Aerial View"
-              className="w-full h-[115%] object-cover"
-            />
-          </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-r from-card/50 to-transparent" />
-
-          {/* Map Markers */}
-          <div className="absolute inset-0 pointer-events-none">
-            {[
-              { top: "25%", left: "35%" },
-              { top: "45%", left: "55%" },
-              { top: "60%", left: "30%" },
-              { top: "35%", left: "70%" },
-            ].map((pos, i) => (
-              <motion.div
-                key={i}
-                className="absolute"
-                style={{ top: pos.top, left: pos.left }}
-                initial={{ scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 + i * 0.12, duration: 0.5 }}
-              >
-                <motion.div
-                  animate={{ scale: [1, 1.4, 1] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.25 }}
-                  className="w-3 h-3 bg-foreground rounded-full"
-                />
-                <motion.div
-                  animate={{ scale: [1, 2.5], opacity: [0.4, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, delay: i * 0.25 }}
-                  className="absolute inset-0 bg-foreground rounded-full"
-                />
-              </motion.div>
-            ))}
-          </div>
-
-          {/* Overlay Text */}
-          <div className="absolute bottom-6 left-6">
-            <p className="text-foreground text-[10px] uppercase tracking-[0.4em] mb-2">
+        {/* Map Visual (Replaced with working Google Map) */}
+        <div className="lg:col-span-7 relative aspect-[4/3] overflow-hidden rounded-2xl border border-foreground/10">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106126.31295240209!2d-84.47793835!3d33.7676338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88f5045d6993098d%3A0x66fede2f990b630b!2sAtlanta%2C%20GA!5e0!3m2!1sen!2sus!4v1713547000000!5m2!1sen!2sus"
+            width="100%"
+            height="100%"
+            style={{ border: 0 }}
+            allowFullScreen={true}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Map of Atlanta, Georgia"
+          ></iframe>
+          
+          <div className="absolute bottom-6 left-6 pointer-events-none">
+            <p className="text-foreground text-[10px] uppercase tracking-[0.4em] mb-2 bg-card/80 backdrop-blur-sm px-3 py-1 rounded-full inline-block">
               Interactive Map
             </p>
-            <p className="text-foreground/50 text-sm">Coming Soon</p>
           </div>
         </div>
 
